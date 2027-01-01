@@ -221,6 +221,7 @@ memory 1 2 1
 memory 1 two 3
 memory --foo 1 2
 
+echo "--- Forbidden functions"
 allowed="read|write|malloc|free|exit|__libc_start_main|__stack_chk_fail"
 forbidden_func=$(nm -D --undefined-only "$PS" | awk '$1 == "U" {print $2}' \
 	| sed 's/@.*//' | grep -vxE "$allowed")
