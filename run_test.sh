@@ -232,6 +232,8 @@ else
 fi
 
 rm -f ops.txt err.txt simple.txt medium.txt complex.txt
+make -C "$PS_DIR/" fclean 1>/dev/null 2>&1
+
 echo
 if [ "$fails" -eq 0 ]; then
 	echo -e "${GREEN}All tests passed${RESET}"
