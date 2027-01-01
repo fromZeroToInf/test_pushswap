@@ -22,9 +22,9 @@ push_swap/
 ## Usage
 
 ```bash
-bash run_test.sh        # 50 runs per test
-bash run_test.sh 20     # 20 runs, faster
 bash run_test.sh 1      # 1 run, super fast, recommended to start here
+bash run_test.sh 20     # 20 runs, faster
+bash run_test.sh        # 50 runs per test
 ```
 
 ## What is tested
