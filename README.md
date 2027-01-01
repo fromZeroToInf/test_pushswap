@@ -15,9 +15,11 @@ Git clone this repo into your pushswap project.
 #### Usage
 Go to the test directory and run:
 ```bash
-bash run_test.sh 1      # 1 run, super fast, recommended to start here
+#recommended to start here 
+bash run_test.sh 1      # 1 run, super fast, 
+# =======================================
 bash run_test.sh 20     # 20 runs, fast
-bash run_test.sh        # 50 runs per test, slower
+bash run_test.sh        # 50 runs per test, slow
 ```
 
 ## What is tested
