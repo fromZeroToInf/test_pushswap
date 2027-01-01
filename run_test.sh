@@ -141,6 +141,12 @@ memory()
 	fi
 }
 
+# intro
+clear
+bash red_pandas.sh
+clear
+
+
 echo "--- Makefile"
 if ! make -C "$PS_DIR" > /dev/null; then
 	fail "make"
@@ -215,9 +221,13 @@ memory 1 2 1
 memory 1 two 3
 memory --foo 1 2
 
-forbidden_func=$(nm -D --undefined-only $PS | grep -E "U" | grep -vE "free|malloc|write|__[a-z.0-9_]*main[@A-Z_0-9.]*")
-if [ ! -z "$forbidden_func" ]; then
+allowed="read|write|malloc|free|exit|__libc_start_main|__stack_chk_fail"
+forbidden_func=$(nm -D --undefined-only "$PS" | awk '$1 == "U" {print $2}' \
+	| sed 's/@.*//' | grep -vxE "$allowed")
+if [ -n "$forbidden_func" ]; then
 	fail "forbidden function detected: $forbidden_func"
+else
+	pass "no forbidden functions"
 fi
 
 rm -f ops.txt err.txt simple.txt medium.txt complex.txt
