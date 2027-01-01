@@ -9,22 +9,15 @@ Test your push_swap project from 42 school
 - `checker_linux` from the project page, executable (`chmod +x checker_linux`)
 - a push_swap with the flags `--simple`, `--medium`, `--complex`, `--adaptive` and `--bench` (subject version 1.3)
 
-The test folder has to be inside your push_swap folder:
+## Instruction
+Git clone this repo into your pushswap project.
 
-```text
-push_swap/
-├── Makefile
-├── checker_linux
-└── test_pushswap/
-    └── run_test.sh
-```
-
-## Usage
-
+#### Usage
+Go to the test directory and run:
 ```bash
 bash run_test.sh 1      # 1 run, super fast, recommended to start here
-bash run_test.sh 20     # 20 runs, faster
-bash run_test.sh        # 50 runs per test
+bash run_test.sh 20     # 20 runs, fast
+bash run_test.sh        # 50 runs per test, slower
 ```
 
 ## What is tested
